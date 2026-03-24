@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UGCIFY × ScaleUp — Creator Campaign</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple:     #7C3AED;
+    --purple-mid: #A855F7;
+    --purple-dim: #EDE9FE;
+    --purple-soft:#F5F3FF;
+    --ink:        #0D0D12;
+    --ink-2:      #1C1B26;
+    --muted:      #6B6880;
+    --hairline:   #E2DFF0;
+    --white:      #FFFFFF;
+    --gold:       #F59E0B;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    background: #EEEAF8;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--hairline) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .grid-bg-white {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  /* ── NAV DOTS ───────────────────────────────────── */
+  .nav-dots {
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--purple-dim);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .nav-dot.active { background: var(--purple); transform: scale(1.5); }
+
+  .deck { display: flex; flex-direction: column; gap: 2px; }
+
+  /* ── SECTION BASE ───────────────────────────────── */
+  .section {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--purple);
+    z-index: 5;
+  }
+
+  /* ── TAG ────────────────────────────────────────── */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--purple);
+    border: 1px solid var(--purple);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .tag-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--purple);
+    flex-shrink: 0;
+  }
+
+  /* ── SLIDE HEADER ───────────────────────────────── */
+  .slide-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .slide-title {
+    font-size: clamp(24px, 5vw, 42px);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  .slide-num {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-top: auto;
+    padding-top: 20px;
+    align-self: flex-end;
+  }
+
+  /* ────────────────────────────────────────────────
+     SLIDE 1 — TITLE
+  ──────────────────────────────────────────────── */
+  #s1 { display: grid; grid-template-rows: 1fr auto; }
+
+  #s1 .s1-body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    flex: 1;
+  }
+
+  #s1 .s1-left {
+    padding: clamp(28px,5vw,56px) clamp(24px,4vw,52px) clamp(28px,5vw,56px) clamp(28px,5vw,68px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  #s1 h1 {
+    font-size: clamp(48px,10vw,90px);
+    font-weight: 800;
+    line-height: 0.9;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+
+  #s1 h1 span { color: var(--purple); display: block; }
+
+  #s1 .s1-sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  #s1 .meta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  #s1 .meta-box { border: 1px solid var(--hairline); padding: 12px 16px; flex: 1; min-width: 90px; }
+
+  #s1 .meta-label {
+    font-size: 8px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
+  }
+
+  #s1 .meta-val { font-size: clamp(15px,2.5vw,22px); font-weight: 800; color: var(--ink); }
+  #s1 .meta-val.gold { color: var(--gold); }
+
+  #s1 .s1-right {
+    background: var(--purple);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(28px,5vw,52px) clamp(20px,3vw,40px);
+    position: relative;
+  }
+
+  #s1 .s1-right > * { position: relative; z-index: 1; }
+
+  #s1 .r-label { font-size: 8px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+  #s1 .r-title { font-size: clamp(20px,3.5vw,28px); font-weight: 800; color: #fff; line-height: 1.15; }
+  #s1 .hash-row { display: flex; flex-direction: column; gap: 4px; }
+  #s1 .hash { font-size: clamp(10px,1.5vw,13px); font-weight: 700; color: rgba(255,255,255,0.65); }
+  #s1 .hash strong { color: #fff; }
+  #s1 .date-big { font-size: clamp(12px,1.8vw,15px); font-weight: 700; color: #fff; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 14px; }
+
+  /* ────────────────────────────────────────────────
+     SHARED CONTENT PADDING
+  ──────────────────────────────────────────────── */
+  .content-pad {
+    padding: clamp(28px,5vw,52px) clamp(28px,5vw,68px) clamp(28px,5vw,48px) clamp(32px,5vw,80px);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  /* ────────────────────────────────────────────────
+     SLIDE 2 — ABOUT
+  ──────────────────────────────────────────────── */
+  #s2 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
+
+  #s2 .card {
+    border: 1px solid var(--hairline);
+    padding: clamp(18px,3vw,28px);
+    display: flex; flex-direction: column; gap: 12px;
+    position: relative;
+  }
+
+  #s2 .card::before { content:''; position:absolute; left:0;top:0;bottom:0; width:3px; background:var(--purple); }
+
+  #s2 .card-num { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--purple); }
+  #s2 .card-title { font-size: clamp(16px,2.5vw,22px); font-weight: 800; color: var(--ink); line-height: 1.15; }
+  #s2 .card-body { font-size: clamp(12px,1.6vw,14px); font-weight: 300; color: var(--muted); line-height: 1.7; }
+
+  /* ────────────────────────────────────────────────
+     SLIDE 3 — HOW IT WORKS
+  ──────────────────────────────────────────────── */
+  #s3 .steps { display: grid; grid-template-columns: repeat(4,1fr); flex: 1; }
+
+  #s3 .step {
+    border-right: 1px solid var(--hairline);
+    padding: clamp(14px,2.5vw,22px);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  #s3 .step:last-child { border-right: none; }
+  #s3 .step-n { font-size: clamp(34px,6vw,52px); font-weight: 800; color: var(--purple-dim); line-height: 1; letter-spacing: -0.04em; }
+  #s3 .step-icon { font-size: clamp(20px,3vw,28px); }
+  #s3 .step-title { font-size: clamp(15px,2.2vw,20px); font-weight: 800; color: var(--ink); }
+  #s3 .step-body { font-size: clamp(11px,1.5vw,13px); font-weight: 300; color: var(--muted); line-height: 1.6; flex: 1; }
+  #s3 .step-pill { display:inline-block; background:var(--purple-soft); color:var(--purple); font-size:9px; font-weight:700; letter-spacing:0.1em; padding:3px 8px; border-radius:2px; width:fit-content; }
+
+  /* ────────────────────────────────────────────────
+     SLIDE 4 — REWARDS
+  ──────────────────────────────────────────────── */
+  #s4 .reward-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; flex: 1; }
+
+  #s4 .pool-box {
+    background: var(--purple);
+    padding: clamp(20px,3.5vw,32px);
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+
+  #s4 .pool-box > * { position: relative; z-index: 1; }
+  #s4 .pool-label { font-size: 8px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 6px; }
+  #s4 .pool-amount { font-size: clamp(36px,6vw,60px); font-weight: 800; color: #fff; line-height: 0.9; letter-spacing: -0.03em; }
+  #s4 .pool-sub { font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 300; margin-top: 8px; }
+  #s4 .pool-tag { font-size: 8px; font-weight: 700; letter-spacing: 0.16em; color: rgba(255,255,255,0.35); text-transform: uppercase; }
+
+  #s4 .prize-box { border: 1px solid var(--hairline); padding: clamp(16px,2.5vw,28px); display: flex; flex-direction: column; justify-content: space-between; }
+  #s4 .prize-rank { font-size: 9px; font-weight: 700; letter-spacing: 0.15em; color: var(--purple); margin-bottom: 6px; }
+  #s4 .prize-box.silver .prize-rank { color: var(--muted); }
+  #s4 .prize-amount { font-size: clamp(28px,4.5vw,46px); font-weight: 800; color: var(--ink); line-height: 0.95; letter-spacing: -0.03em; }
+  #s4 .prize-icon { font-size: clamp(22px,3vw,32px); margin-bottom: 4px; display: block; }
+
+  /* ────────────────────────────────────────────────
+     SLIDE 5 — ELIGIBILITY
+  ──────────────────────────────────────────────── */
+  #s5 .criteria { display: flex; flex-direction: column; flex: 1; }
+
+  #s5 .crit-row { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--hairline); }
+  #s5 .crit-row:first-child { border-top: 1px solid var(--hairline); }
+  #s5 .crit-icon { font-size: clamp(20px,3vw,26px); text-align: center; }
+  #s5 .crit-text { display: flex; flex-direction: column; gap: 3px; }
+  #s5 .crit-title { font-size: clamp(14px,2vw,17px); font-weight: 700; color: var(--ink); }
+  #s5 .crit-desc { font-size: clamp(11px,1.5vw,13px); color: var(--muted); font-weight: 300; line-height: 1.5; }
+  #s5 .note-box { background: var(--purple-soft); border-left: 3px solid var(--purple); padding: 13px 18px; margin-top: 18px; font-size: clamp(11px,1.5vw,13px); color: var(--purple); line-height: 1.5; }
+
+  /* ────────────────────────────────────────────────
+     SLIDE 6 — CONTENT GUIDELINES
+  ──────────────────────────────────────────────── */
+  #s6 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
+  #s6 .col-head { font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--hairline); }
+  #s6 .type-list { display: flex; flex-direction: column; gap: 7px; }
+  #s6 .type-item { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--hairline); font-size: clamp(12px,1.7vw,14px); color: var(--ink); }
+  #s6 .type-icon { font-size: 15px; text-align: center; }
+  #s6 .req-list { display: flex; flex-direction: column; }
+  #s6 .req-item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--hairline); }
+  #s6 .req-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--purple); margin-top: 6px; flex-shrink: 0; }
+  #s6 .req-text { font-size: clamp(12px,1.7vw,14px); color: var(--ink); line-height: 1.5; font-weight: 300; }
+  #s6 .req-text strong { color: var(--purple); font-weight: 600; }
+
+  /* ────────────────────────────────────────────────
+     SLIDE 7 — SELECTION & TIMELINE
+  ──────────────────────────────────────────────── */
+  #s7 .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
+
+  #s7 .sel-box { border: 1px solid var(--hairline); padding: clamp(18px,3vw,28px); display: flex; flex-direction: column; gap: 12px; position: relative; }
+  #s7 .sel-box::before { content:''; position:absolute; left:0;top:0;bottom:0; width:3px; background:var(--purple); }
+  #s7 .sel-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  #s7 .sel-big { font-size: clamp(20px,3.5vw,28px); font-weight: 800; color: var(--ink); line-height: 1.1; }
+  #s7 .sel-sub { font-size: clamp(11px,1.5vw,13px); color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+  #s7 .timeline-col { display: flex; flex-direction: column; gap: 14px; }
+  #s7 .tl-item { border: 1px solid var(--hairline); padding: clamp(14px,2.5vw,20px) clamp(16px,2.5vw,24px); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex: 1; }
+  #s7 .tl-item.end { border-color: var(--purple); background: var(--purple-soft); }
+  #s7 .tl-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--hairline); flex-shrink: 0; }
+  #s7 .tl-item.end .tl-dot { background: var(--purple); }
+  #s7 .tl-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  #s7 .tl-item.end .tl-label { color: var(--purple); }
+  #s7 .tl-date { font-size: clamp(15px,2.5vw,19px); font-weight: 800; color: var(--ink); }
+  #s7 .tl-sprint { font-size: 10px; font-weight: 700; color: var(--purple); letter-spacing: 0.06em; border: 1px solid var(--purple); padding: 3px 8px; border-radius: 2px; white-space: nowrap; }
+
+  /* ────────────────────────────────────────────────
+     SLIDE 8 — CTA
+  ──────────────────────────────────────────────── */
+  #s8 { display: grid; grid-template-columns: 1fr 280px; }
+
+  #s8 .s8-left {
+    padding: clamp(28px,5vw,56px) clamp(24px,4vw,52px) clamp(28px,5vw,56px) clamp(32px,5vw,80px);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  }
+
+  #s8 .cta-h { font-size: clamp(46px,9vw,76px); font-weight: 800; line-height: 0.9; color: var(--ink); letter-spacing: -0.03em; }
+  #s8 .cta-h span { color: var(--purple); }
+  #s8 .cta-sub { font-size: clamp(12px,1.6vw,14px); font-weight: 300; color: var(--muted); line-height: 1.7; max-width: 360px; margin-top: 12px; }
+
+  .click-hint { font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple); margin-bottom: 5px; }
+
+  .action-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    padding: 11px 18px; border: 1px solid var(--hairline);
+    color: var(--ink); text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .action-chip:hover { background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
+  .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+
+  #s8 .s8-right {
+    background: var(--ink);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(28px,5vw,52px) clamp(20px,3vw,40px);
+    position: relative;
+  }
+
+  #s8 .s8-right > * { position: relative; z-index: 1; }
+  #s8 .r-eyebrow { font-size: 8px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 6px; }
+  #s8 .r-head { font-size: clamp(13px,2vw,15px); font-weight: 800; color: #fff; line-height: 1.3; margin-bottom: 20px; }
+  #s8 .r-hash { font-size: clamp(11px,1.6vw,13px); font-weight: 700; color: var(--purple-mid); line-height: 2.2; }
+  #s8 .r-prize-label { font-size: 8px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  #s8 .r-prize { font-size: clamp(32px,5vw,44px); font-weight: 800; color: #fff; line-height: 0.9; letter-spacing: -0.03em; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+  /* ════════════════════════════════════════════════
+     MOBILE
+  ════════════════════════════════════════════════ */
+  @media (max-width: 640px) {
+    .nav-dots { display: none; }
+    .section { min-height: auto; }
+
+    /* Slide 1 */
+    #s1 .s1-body { grid-template-columns: 1fr; }
+    #s1 .s1-right { min-height: 180px; }
+    #s1 .meta-row { gap: 8px; }
+    #s1 .meta-box { min-width: unset; flex: 1 1 calc(33% - 8px); }
+    #s1 .s1-left { padding: 28px 20px 24px 26px; }
+
+    /* Slide 2 */
+    #s2 .cards { grid-template-columns: 1fr; gap: 14px; }
+
+    /* Slide 3 — 2×2 grid on mobile */
+    #s3 .steps {
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--hairline);
+    }
+    #s3 .step { border-right: none; background: var(--white); padding: 16px; }
+
+    /* Slide 4 */
+    #s4 .reward-grid { grid-template-columns: 1fr; gap: 12px; }
+    #s4 .pool-box { min-height: 130px; }
+
+    /* Slide 6 */
+    #s6 .two-col { grid-template-columns: 1fr; gap: 20px; }
+
+    /* Slide 7 */
+    #s7 .bottom-grid { grid-template-columns: 1fr; gap: 14px; }
+
+    /* Slide 8 */
+    #s8 { grid-template-columns: 1fr; }
+    #s8 .s8-right { min-height: 200px; }
+    #s8 .s8-left { padding: 28px 20px 24px 26px; }
+
+    /* Global padding reset */
+    .content-pad { padding: 24px 20px 24px 26px; }
+
+    .slide-title { font-size: 24px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .nav-dots { display: none; }
+    .section { min-height: 100vh; page-break-after: always; break-after: page; }
+    .deck { gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-dots" id="navDots">
+  <div class="nav-dot active" onclick="scrollToSlide(0)"></div>
+  <div class="nav-dot" onclick="scrollToSlide(1)"></div>
+  <div class="nav-dot" onclick="scrollToSlide(2)"></div>
+  <div class="nav-dot" onclick="scrollToSlide(3)"></div>
+  <div class="nav-dot" onclick="scrollToSlide(4)"></div>
+  <div class="nav-dot" onclick="scrollToSlide(5)"></div>
+  <div class="nav-dot" onclick="scrollToSlide(6)"></div>
+  <div class="nav-dot" onclick="scrollToSlide(7)"></div>
+</nav>
+
+<div class="deck">
+
+  <!-- SLIDE 1 — TITLE -->
+  <section class="section grid-bg" id="s1">
+    <div class="s1-body">
+      <div class="s1-left">
+        <div>
+          <div style="margin-bottom:20px;">
+            <span class="tag"><span class="tag-dot"></span>Creator Campaign</span>
+          </div>
+          <h1>UGCIFY<span>× ScaleUp</span></h1>
+          <p class="s1-sub">Create &nbsp;·&nbsp; Post &nbsp;·&nbsp; Win</p>
+        </div>
+        <div class="meta-row">
+          <div class="meta-box">
+            <div class="meta-label">Total Prize Pool</div>
+            <div class="meta-val gold">₹6,000</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Campaign Window</div>
+            <div class="meta-val">25 – 31 Mar</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Platform</div>
+            <div class="meta-val">Instagram</div>
+          </div>
+        </div>
+      </div>
+      <div class="s1-right grid-bg-white">
+        <div>
+          <div class="r-label">Powered by</div>
+          <div class="r-title">UGCIFY<br>Platform</div>
+        </div>
+        <div class="hash-row">
+          <span class="hash"><strong>#scaleup26</strong></span>
+          <span class="hash"><strong>#ugcify</strong></span>
+          <span class="hash">@ugcify.campaigns</span>
+        </div>
+        <div class="date-big">March 2026</div>
+      </div>
+    </div>
+    <span class="slide-num" style="padding: 0 36px 20px; text-align:right;">01 / 08</span>
+  </section>
+
+  <!-- SLIDE 2 — ABOUT -->
+  <section class="section grid-bg" id="s2">
+    <div class="content-pad">
+      <div class="slide-header">
+        <div class="slide-title">What is This?</div>
+        <span class="tag"><span class="tag-dot"></span>About</span>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-num">01 &nbsp;—&nbsp; Platform</div>
+          <div class="card-title">UGCIFY connects brands with creators.</div>
+          <div class="card-body">A platform that bridges the gap between great content and brand growth — through structured creator campaigns at scale.</div>
+        </div>
+        <div class="card">
+          <div class="card-num">02 &nbsp;—&nbsp; This Campaign</div>
+          <div class="card-title">Create content for ScaleUp.</div>
+          <div class="card-body">Participants create a reel or video about ScaleUp, post it on Instagram, and compete for the prize pool. Best-performing content wins.</div>
+        </div>
+      </div>
+      <span class="slide-num">02 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 — HOW IT WORKS -->
+  <section class="section grid-bg" id="s3">
+    <div class="content-pad">
+      <div class="slide-header">
+        <div class="slide-title">How It Works</div>
+        <span class="tag"><span class="tag-dot"></span>Process</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">01</div>
+          <div class="step-icon">🔗</div>
+          <div class="step-title">Join</div>
+          <div class="step-body">Sign up to the campaign through the UGCIFY platform.</div>
+          <div class="step-pill">UGCIFY App</div>
+        </div>
+        <div class="step">
+          <div class="step-n">02</div>
+          <div class="step-icon">🎬</div>
+          <div class="step-title">Create</div>
+          <div class="step-body">Shoot a reel or video about ScaleUp — vlog, story, or creative edit.</div>
+          <div class="step-pill">Original Content</div>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <div class="step-icon">📲</div>
+          <div class="step-title">Post</div>
+          <div class="step-body">Upload to Instagram with <strong>#scaleup26</strong> and tag @ugcify.campaigns.</div>
+          <div class="step-pill">Instagram</div>
+        </div>
+        <div class="step">
+          <div class="step-n">04</div>
+          <div class="step-icon">🏆</div>
+          <div class="step-title">Win</div>
+          <div class="step-body">The most viewed reel takes home the prize. Best content wins.</div>
+          <div class="step-pill">₹6,000 Pool</div>
+        </div>
+      </div>
+      <span class="slide-num">03 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 — REWARDS -->
+  <section class="section grid-bg" id="s4">
+    <div class="content-pad">
+      <div class="slide-header">
+        <div class="slide-title">Rewards</div>
+        <span class="tag"><span class="tag-dot"></span>Prize Structure</span>
+      </div>
+      <div class="reward-grid">
+        <div class="pool-box grid-bg-white">
+          <div>
+            <div class="pool-label">Total Prize Pool</div>
+            <div class="pool-amount">₹6,000</div>
+            <div class="pool-sub">Split across top performers</div>
+          </div>
+          <div class="pool-tag">Campaign · March 2026</div>
+        </div>
+        <div class="prize-box">
+          <span class="prize-icon">🥇</span>
+          <div class="prize-rank">1ST PLACE</div>
+          <div class="prize-amount">₹4,000</div>
+        </div>
+        <div class="prize-box silver">
+          <span class="prize-icon">🥈</span>
+          <div class="prize-rank">2ND PLACE</div>
+          <div class="prize-amount">₹2,000</div>
+        </div>
+      </div>
+      <span class="slide-num">04 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 — ELIGIBILITY -->
+  <section class="section grid-bg" id="s5">
+    <div class="content-pad">
+      <div class="slide-header">
+        <div class="slide-title">Who Can Participate?</div>
+        <span class="tag"><span class="tag-dot"></span>Eligibility</span>
+      </div>
+      <div class="criteria">
+        <div class="crit-row">
+          <div class="crit-icon">🎟️</div>
+          <div class="crit-text">
+            <div class="crit-title">Attending ScaleUp</div>
+            <div class="crit-desc">You must be present at the ScaleUp event to participate in the campaign.</div>
+          </div>
+        </div>
+        <div class="crit-row">
+          <div class="crit-icon">📸</div>
+          <div class="crit-text">
+            <div class="crit-title">Any Creator Level</div>
+            <div class="crit-desc">Beginners and experienced creators are equally welcome — no skill threshold.</div>
+          </div>
+        </div>
+        <div class="crit-row">
+          <div class="crit-icon">🚫</div>
+          <div class="crit-text">
+            <div class="crit-title">No Minimum Followers</div>
+            <div class="crit-desc">Zero follower requirement. If you create great content, you can win.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note-box">Anyone at ScaleUp can enter — the playing field is entirely level.</div>
+      <span class="slide-num">05 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 — CONTENT GUIDELINES -->
+  <section class="section grid-bg" id="s6">
+    <div class="content-pad">
+      <div class="slide-header">
+        <div class="slide-title">Content Guidelines</div>
+        <span class="tag"><span class="tag-dot"></span>Rules</span>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="col-head">Content Types</div>
+          <div class="type-list">
+            <div class="type-item"><span class="type-icon">🎥</span>Vlog</div>
+            <div class="type-item"><span class="type-icon">😊</span>Experience</div>
+            <div class="type-item"><span class="type-icon">📖</span>Storytelling</div>
+            <div class="type-item"><span class="type-icon">✨</span>Creative Reel</div>
+          </div>
+        </div>
+        <div>
+          <div class="col-head">Requirements</div>
+          <div class="req-list">
+            <div class="req-item"><span class="req-dot"></span><span class="req-text">Content must be related to <strong>ScaleUp</strong></span></div>
+            <div class="req-item"><span class="req-dot"></span><span class="req-text">Must be <strong>original and engaging</strong></span></div>
+            <div class="req-item"><span class="req-dot"></span><span class="req-text">Use hashtags <strong>#scaleup26</strong> and <strong>#ugcify</strong></span></div>
+            <div class="req-item"><span class="req-dot"></span><span class="req-text">Collab tag <strong>@ugcify.campaigns</strong> on the post</span></div>
+          </div>
+        </div>
+      </div>
+      <span class="slide-num">06 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 — SELECTION & TIMELINE -->
+  <section class="section grid-bg" id="s7">
+    <div class="content-pad">
+      <div class="slide-header">
+        <div class="slide-title">Selection & Timeline</div>
+        <span class="tag"><span class="tag-dot"></span>Criteria</span>
+      </div>
+      <div class="bottom-grid">
+        <div class="sel-box">
+          <div class="sel-label">Selection Criteria</div>
+          <div class="sel-big">Most Viewed<br>Reel Wins.</div>
+          <div class="sel-sub">Winners are determined purely by organic Instagram reel views. No judges — the audience decides.</div>
+        </div>
+        <div class="timeline-col">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-label">Campaign Start</div>
+              <div class="tl-date">25 March 2026</div>
+            </div>
+          </div>
+          <div class="tl-item end">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-label">Campaign Deadline</div>
+              <div class="tl-date">31 March 2026</div>
+            </div>
+            <div class="tl-sprint">7 Days</div>
+          </div>
+        </div>
+      </div>
+      <span class="slide-num">07 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 — CTA -->
+  <section class="section grid-bg" id="s8">
+    <div class="s8-left">
+      <div>
+        <span class="tag" style="margin-bottom:20px;display:inline-flex;"><span class="tag-dot"></span>Get Started</span>
+        <div class="cta-h">Ready<br>to <span>Win?</span></div>
+        <p class="cta-sub">Join the UGCIFY × ScaleUp Creator Campaign. Create a reel, post it, and let the views speak for themselves.</p>
+      </div>
+      <div>
+        <div class="click-hint">↓ Click here</div>
+        <a class="action-chip" href="https://ugcify.app" target="_blank">
+          <span class="chip-dot"></span>Join on UGCIFY
+        </a>
+      </div>
+    </div>
+    <div class="s8-right grid-bg-white">
+      <div>
+        <div class="r-eyebrow">Campaign Tags</div>
+        <div class="r-head">Tag us so we<br>can find your reel.</div>
+        <div class="r-hash">
+          #scaleup26<br>
+          #ugcify<br>
+          @ugcify.campaigns
+        </div>
+      </div>
+      <div>
+        <div class="r-prize-label">Total Prize Pool</div>
+        <div class="r-prize">₹6,000</div>
+      </div>
+    </div>
+    <span class="slide-num" style="position:absolute;bottom:20px;right:36px;">08 / 08</span>
+  </section>
+
+</div>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const dots = document.querySelectorAll('.nav-dot');
+
+  function scrollToSlide(i) {
+    sections[i].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const i = [...sections].indexOf(e.target);
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[i]) dots[i].classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
